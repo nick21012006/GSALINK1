@@ -52,20 +52,20 @@
   </div>
 
   <script>
-    // --- Get DOM Elements ---
+    
     const mainLink = document.getElementById("mainLink");
     const premiumBox = document.getElementById("premium");
     const contentBox = document.getElementById("content-box");
     const confettiCanvas = document.getElementById('confetti-canvas');
 
-    // --- Create a confetti instance ---
+    
     const fireConfetti = confetti.create(confettiCanvas, {
       resize: true,
       useWorker: true
     });
 
-    // --- Page Load Animation (anime.js) ---
-    // Animates the main box when the page first loads.
+    
+    
     window.onload = () => {
       anime({
         targets: contentBox,
@@ -73,21 +73,21 @@
         opacity: [0, 1],
         duration: 1000,
         easing: 'easeOutQuad',
-        delay: 200 // Slight delay for the background to load
+        delay: 200 
       });
     };
 
-    // --- Click Event Listener ---
+    
     mainLink.addEventListener("click", () => {
-      // Disable the link to prevent multiple clicks
+      
       mainLink.style.pointerEvents = 'none';
       mainLink.classList.add('opacity-70', 'cursor-not-allowed');
 
       setTimeout(() => {
-        // Remove the 'hidden' class to make the element visible
+        
         premiumBox.classList.remove("hidden");
 
-        // Reveal Animation (anime.js)
+        
         anime({
           targets: premiumBox,
           translateY: [-30, 0],
@@ -96,22 +96,22 @@
           duration: 700,
           easing: 'easeOutElastic(1, .8)', // More dynamic reveal
           complete: () => {
-            // Re-enable the link if needed, or keep it disabled as content is shown
-            // mainLink.style.pointerEvents = 'auto'; 
-            // mainLink.classList.remove('opacity-70', 'cursor-not-allowed');
+            
+            
           }
         });
 
-        // Fire Confetti! (canvas.js) with blue/silver theme
+        
         fireConfetti({
           particleCount: 180,
           spread: 120,
           origin: { y: 0.6 },
-          colors: ['#0A2E8B', '#1E40AF', '#FFFFFF', '#BFDBFE'] // Dark blue, Medium blue, White, Light Blue
+          colors: ['#0A2E8B', '#1E40AF', '#FFFFFF', '#BFDBFE'] 
         });
 
-      }, 1200); // Slightly longer delay for the premium feel
+      }, 1200); 
     });
   </script>
 </body>
+
 </html>
